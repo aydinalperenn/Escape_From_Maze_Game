@@ -6,37 +6,37 @@ using UnityEngine.UI;
 
 public class BallControl : MonoBehaviour
 {
-    public TextMeshProUGUI time, health, finishText;
-    float timeRecorder = 20f;
-    int healthRecorder = 3;
-
-    public UnityEngine.UI.Button buttonRes;
-
-    bool isContinue = true;
-    bool isFinished = false;
-
-    private Rigidbody rb;
-    private float speed = 2.75f;
     
+
+
+
+
+
+    //1
+    Rigidbody rb;
+    float timeRecorder = 60f;
+    int healthRecorder = 3;
 
     void Start()
     {
-        health.text = healthRecorder.ToString();
-        rb = GetComponent<Rigidbody>();     // topun üzerindeki rigidbody'e eriþtik
+        Debug.Log(healthRecorder);
+        rb = GetComponent<Rigidbody>();     // topun uzerindeki rigidbody'e eriï¿½tik
     }
-
     
+    
+    bool isContinue = true;
+    bool isFinished = false;
     void Update()
     {
         if(isContinue == true && !isFinished)
         {
-            timeRecorder -= Time.deltaTime;      // zaman sayacýný saniyede 1 düþürür
-            time.text = (int)timeRecorder + "";
+            timeRecorder -= Time.deltaTime;      // zaman sayacï¿½nï¿½ saniyede 1 dï¿½ï¿½ï¿½rï¿½r
+            Debug.Log((int)timeRecorder);
         }
         else if (isFinished == false)
         {
-            finishText.text = "Game Over!";
-            buttonRes.gameObject.SetActive(true);
+
+            // oyun bitti
         }
         
         if (timeRecorder < 0)
@@ -44,8 +44,12 @@ public class BallControl : MonoBehaviour
             isContinue= false;
         }
     }
+    
 
 
+
+        
+    float speed = 2.75f;
     private void FixedUpdate()
     {
         if((isContinue==true) && (isFinished != true)) // oyun devam ediyorsa oyuncu kontrol edebilsin
@@ -53,36 +57,40 @@ public class BallControl : MonoBehaviour
             float yatay = Input.GetAxis("Horizontal");      // yatay input
             float dikey = Input.GetAxis("Vertical");        // dikey input
 
-            Vector3 kuvvet = new Vector3(-dikey, 0, yatay);    // hareket bilgileri   // -dikey dedik çünkü oyunu oynarken w basýnca geri gidiyordu
-            rb.AddForce(kuvvet * speed);    // rigidbody'e kuvvet (vektör doðrultusunda)
+            Vector3 kuvvet = new Vector3(-dikey, 0, yatay);
+            rb.AddForce(kuvvet * speed);    // rigidbody'e kuvvet (vektor dogrultusunda)
         }
         else
         {
-            rb.velocity = Vector3.zero;     // oyun bittiðinde top dursun
-            rb.angularVelocity= Vector3.zero;   // oyun bittiðinde top dönmesin
+            rb.linearVelocity = Vector3.zero;     // oyun bittiginde top dursun
+            rb.angularVelocity= Vector3.zero;   // oyun bittiginde top donmesin
         }
-        
     }
+    
 
+
+     
     private void OnCollisionEnter(Collision collision)      
     {
         string objName = collision.gameObject.name;
-        if (objName.Equals("FloorFinish"))      // bitiþe ulaþýp ulaþmadýðýnýn kontrolü
+        if (objName.Equals("FloorFinish"))
         {
-            //print("Oyun tamamlandý");
+            //print("Oyun tamamlandÄ±");
             isFinished= true;
-            finishText.text = "Successful!";
-            buttonRes.gameObject.SetActive(true);
+
+            Debug.Log("Oyun tamamlandÄ±");
         }
 
-        if(collision.gameObject.tag == "Wall")      // duvarla çarpýþýrsa caný gitsin
+        if(collision.gameObject.tag == "Wall")
         {
             healthRecorder--;
-            health.text = healthRecorder.ToString();
-            if(healthRecorder==0)   // caný biterse oyun bitsin
+            Debug.Log(healthRecorder);
+
+            if(healthRecorder==0)
             {
                 isContinue= false;
             }
         }
     }
+    
 }
